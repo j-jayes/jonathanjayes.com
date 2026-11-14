@@ -41,7 +41,7 @@ All of it is in `apps/home/src/lib/content.ts`. The CV is `apps/home/static/cv/J
 
 ## Instagram
 
-`.github/workflows/instagram-sync.yml` runs daily. It pulls the latest posts with the Instagram API with Instagram Login, saves the images as WebP in `apps/insta/static/ig/`, writes `data/instagram.json`, refreshes the 60-day token, commits, and deploys the insta site.
+`.github/workflows/instagram-sync.yml` runs on the 1st of each month (or by hand with `gh workflow run instagram-sync.yml`). It pulls the latest posts with the Instagram API with Instagram Login, saves the images as WebP in `apps/insta/static/ig/`, writes `data/instagram.json`, refreshes the 60-day token, commits, and deploys the insta site.
 
 It needs two repository secrets:
 
@@ -49,6 +49,23 @@ It needs two repository secrets:
 |---|---|
 | `INSTAGRAM_ACCESS_TOKEN` | A long-lived token for a Creator or Business account |
 | `GH_PAT` | A fine-grained token for this repo with *Secrets: read and write*, so the workflow can store the refreshed token |
+
+Until `INSTAGRAM_ACCESS_TOKEN` exists the workflow skips with a warning rather than failing.
+
+Getting the Instagram token (the old Basic Display API was shut down in December 2024, so it has to be this route):
+
+1. In the Instagram app, switch the account to a professional account (Settings › Account type and tools › Switch to professional account › Creator). It's free and reversible.
+2. At [developers.facebook.com/apps](https://developers.facebook.com/apps), create an app and pick the use case *Manage messaging & content on Instagram*.
+3. Under *API setup with Instagram login*, *Generate access tokens*, add the Instagram account, log in and copy the token. It's already long-lived (60 days).
+4. Store both secrets and run the sync:
+
+```bash
+gh secret set INSTAGRAM_ACCESS_TOKEN   # paste the token
+gh secret set GH_PAT                   # fine-grained PAT, this repo only, Secrets: read and write
+gh workflow run instagram-sync.yml
+```
+
+If the chain ever breaks (a run fails for 60 days in a row), generate a new token in step 3 and set it again.
 
 ## Deploys
 
