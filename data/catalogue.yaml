@@ -11,6 +11,16 @@
 
 # ---------------------------------------------------------------- talks
 
+- slug: PhD-student-career-day-12-November
+  section: talks
+  group: talk
+  title: "LUSEM PhD Student Career Day"
+  description: "What I took from a PhD in economic history into work as a data scientist. My background, whether the PhD helped me get a job, what I still use from it, and what I'd do in your position."
+  date: 2026-11-12
+  live: https://j-jayes.github.io/PhD-student-career-day-12-November/
+  repo: https://github.com/j-jayes/PhD-student-career-day-12-November
+  tags: [careers, phd]
+
 - slug: foocafe-talk
   section: talks
   group: talk
