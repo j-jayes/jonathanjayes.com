@@ -86,4 +86,5 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JONATHANJAYES_COM }}
           projectId: jonathanjayes-com
           target: ${{ matrix.app }}
-          channelId: ${{ github.event_name == 'pull_request' && '' || 'live' }}
+          # Empty channelId makes a PR preview channel. Put '' last: `cond && '' || x` always gives x.
+          channelId: ${{ github.event_name != 'pull_request' && 'live' || '' }}
