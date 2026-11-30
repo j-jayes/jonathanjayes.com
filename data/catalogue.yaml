@@ -263,6 +263,15 @@
 
 # ------------------------------------------------------------- projects
 
+- slug: julquiz
+  section: projects
+  group: website
+  title: "Julquizet: a Christmas party quiz"
+  description: "A Swedish Christmas quiz for teams, as Reveal.js slides: two music rounds, four picture rounds, three På spåret train journeys and a tie-break. Questions, answers, host instructions and speaker notes."
+  date: 2026-11-30
+  live: https://projects.jonathanjayes.com/julquiz
+  tags: [quarto, revealjs, quiz]
+
 - slug: hello-fresh
   section: projects
   group: scrolly
