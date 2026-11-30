@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julquizet – a Christmas party quiz</title>
+<meta name="description" content="A Swedish Christmas quiz for teams: slides, printable answer sheets and host instructions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@700&display=swap">
+<style>
+  /* Palette and type from the party app (frontend/src/styles.css). */
+  :root { --gold: #f2c879; --berry: #c2313b; --snow: #f7f1e7; --muted: #b4c8bd; --panel: #183d36; --frost: #b9d4cf; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 17px/1.6 "DM Sans", system-ui, sans-serif;
+    color: var(--snow);
+    background: radial-gradient(ellipse at top left, #245044 0, transparent 55%), #102d29;
+    min-height: 100vh;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 {
+    font-family: "Mountains of Christmas", "Playfair Display", serif;
+    color: var(--gold);
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: 1;
+    margin: 0.2em 0 0.1em;
+    text-shadow: 0 4px 30px #0008;
+  }
+  h2 { font-family: "Playfair Display", Georgia, serif; font-size: 1.7rem; margin: 2.6rem 0 0.6rem; }
+  h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+  p, li { color: var(--muted); }
+  strong { color: var(--snow); }
+  a { color: var(--gold); }
+  kbd {
+    display: inline-block; min-width: 1.6em; padding: 0 0.4em; text-align: center;
+    font: 700 0.85em/1.6 "DM Sans", sans-serif; color: #102d29; background: var(--gold);
+    border-radius: 5px; box-shadow: 0 2px 0 #a8873f;
+  }
+  .emoji { font-size: 1.8rem; letter-spacing: 0.35em; }
+  .lede { font-size: 1.15rem; max-width: 46rem; }
+  .cta {
+    display: inline-block; margin: 1.2rem 0 0.4rem; padding: 0.8rem 1.6rem;
+    background: var(--berry); color: var(--snow); font-weight: 700; font-size: 1.15rem;
+    text-decoration: none; border-radius: 999px; box-shadow: 0 8px 30px #0006;
+  }
+  .cta:hover, .cta:focus-visible { background: #d63a45; outline: 3px solid var(--gold); outline-offset: 3px; }
+  .rounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; padding: 0; list-style: none; }
+  .rounds li, .card, ol.steps { background: var(--panel); border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0; }
+  .rounds li span { display: block; font-size: 1.5rem; }
+  .printables { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+  .card iframe { width: 100%; aspect-ratio: 210 / 297; border: 0; border-radius: 8px; background: #fff; margin: 0.6rem 0; }
+  ol.steps { padding-left: 2.6rem; }
+  ol.steps li { margin: 0.45rem 0; }
+  table { border-collapse: collapse; width: 100%; max-width: 34rem; }
+  td { padding: 0.35rem 0.8rem 0.35rem 0; color: var(--muted); border-bottom: 1px solid #ffffff14; }
+  td:first-child { white-space: nowrap; width: 9rem; }
+  footer { margin-top: 3rem; font-size: 0.9rem; color: var(--frost); }
+</style>
+</head>
+<body>
+<main>
+  <p class="emoji" aria-hidden="true">🎅 🎄 🦌🛷 🎁 ⭐</p>
+  <h1>Julquizet</h1>
+  <p class="lede">
+    A Swedish Christmas quiz for teams, ready to run with a projector, speakers and paper.
+    Teams write on an answer sheet, swap sheets to mark each other's,
+    and race through three <em>På spåret</em> train journeys at the end.
+  </p>
+  <a class="cta" href="/julquiz/slides">Open the slides 🎄</a>
+
+  <h2>What's in it</h2>
+  <ul class="rounds">
+    <li><span aria-hidden="true">🎶</span><strong>Decade shuffle</strong><br>Five songs: which decade? 5 points</li>
+    <li><span aria-hidden="true">🛣️</span><strong>Mil efter mil</strong><br>Three "miles" songs, plus a bonus. 8 points</li>
+    <li><span aria-hidden="true">🛡️</span><strong>Coats of arms</strong><br>Skåne municipalities and Swedish agencies. 6 points</li>
+    <li><span aria-hidden="true">🍫</span><strong>Chokladbiten</strong><br>Name the chocolate bar from its cross-section. 5 points</li>
+    <li><span aria-hidden="true">✈️</span><strong>Flygbolag</strong><br>Which airline owns the tail fin? 3 points</li>
+    <li><span aria-hidden="true">🚂</span><strong>På spåret</strong><br>Three train journeys, 10 to 2 points each</li>
+  </ul>
+  <p>Part 1 is worth 27 points and part 2 up to 30. A tie-break question settles any draws.</p>
+
+  <h2>Printables</h2>
+  <p>
+    For each team, print <strong>one answer sheet</strong> (A4, double-sided) and <strong>one slip page</strong>
+    (A4, cut into four along the dashed lines). Bring pens, and write team numbers 1, 2, 3 … in the boxes,
+    so teams know who to pass their sheet to.
+  </p>
+  <div class="printables">
+    <div class="card">
+      <h3>📝 Answer sheet: part 1</h3>
+      <p>The music and picture rounds, with a box for each round's score and a totals table on the back. The marking team fills those in.</p>
+      <iframe src="/julquiz/answer-sheets.pdf#view=FitH" title="Answer sheet, PDF preview" loading="lazy"></iframe>
+      <a href="/julquiz/answer-sheets.pdf" download>Download the answer sheet (PDF)</a>
+    </div>
+    <div class="card">
+      <h3>🚂 På spåret slips</h3>
+      <p>One slip per train journey, plus a tie-break slip. Teams hand a slip in as soon as they shout.</p>
+      <iframe src="/julquiz/train-slips.pdf#view=FitH" title="På spåret slips, PDF preview" loading="lazy"></iframe>
+      <a href="/julquiz/train-slips.pdf" download>Download the slips (PDF)</a>
+    </div>
+  </div>
+
+  <h2>Presenting with speaker view</h2>
+  <p>Speaker view puts the answers and the train clues on your laptop, while the audience sees only the slides.</p>
+  <ol class="steps">
+    <li>Connect the projector and <strong>extend</strong> your desktop instead of mirroring it. On Windows press <kbd>⊞ Win</kbd> + <kbd>P</kbd> and choose <em>Extend</em>. On a Mac, turn off <em>Mirror Displays</em>.</li>
+    <li>Open <a href="/julquiz/slides">the slides</a> in Chrome or Edge, and click on a slide once so it picks up your keys.</li>
+    <li>Press <kbd>S</kbd>. A second window opens with the current slide, the next slide, a timer and your notes. If nothing appears, allow pop-ups for this site and press <kbd>S</kbd> again.</li>
+    <li>Drag the <strong>original</strong> window onto the projector and press <kbd>F</kbd> for full screen. Keep the speaker view on your laptop.</li>
+    <li>Control the quiz from either window. The two stay in sync.</li>
+  </ol>
+  <table>
+    <tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>Next slide</td></tr>
+    <tr><td><kbd>←</kbd></td><td>Previous slide</td></tr>
+    <tr><td><kbd>P</kbd></td><td>Play or pause the music and the train film. It resumes where it stopped.</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Overview of all slides</td></tr>
+  </table>
+
+  <h2>Running På spåret</h2>
+  <p>
+    Each journey is five film clips, worth 10, 8, 6, 4 and 2 points. Move to a clip and a big points card shows
+    for two seconds before the film starts. Read that stage's clue aloud from your speaker notes.
+    When a team shouts <strong>"TUT TUT!"</strong>, press <kbd>P</kbd>, take their slip, note the points, then press <kbd>P</kbd> again.
+    The first team in a stage gets the full points; teams that shout later in the same stage get one less (9, 7 …).
+    After the 2-point clip, the next slide reveals the city.
+  </p>
+  <p>
+    The films and songs stream from the internet, so check the venue Wi-Fi and the speakers before guests arrive.
+    Each clip needs about 4 Mbps.
+  </p>
+
+  <footer>❄ God jul! The slides are in Swedish. The answers are in the speaker notes. ❄</footer>
+</main>
+</body>
+</html>
