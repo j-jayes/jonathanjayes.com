@@ -272,6 +272,15 @@
   live: https://projects.jonathanjayes.com/julquiz
   tags: [quarto, revealjs, quiz]
 
+- slug: grandpas-quiz
+  section: projects
+  group: website
+  title: "The Grandpas' Quiz: a Halloween pub quiz"
+  description: "A Halloween pub quiz for a joint 30th, as Reveal.js slides: Geography, Music, Back to 2011 and History & Sport, ten questions each, plus a tie-break. Silhouette maps, blurred album covers and playable song previews, all built from one YAML question bank."
+  date: 2026-10-31
+  live: https://j-jayes.github.io/quiz/
+  tags: [quarto, revealjs, quiz]
+
 - slug: hello-fresh
   section: projects
   group: scrolly
